@@ -39,20 +39,20 @@ const router = createBrowserRouter([
       },
       {
         path: '/myProducts',
-        element: <MyProducts></MyProducts>
+        element: <MyProducts></MyProducts>,
       },
       {
         path: '/myBids',
-        element: <MyBids></MyBids>
+        element: <PrivateRoute><MyBids></MyBids></PrivateRoute>
       },
       {
         path: '/createProducts',
-        element: <CreateProducts></CreateProducts>
+        element: <PrivateRoute><CreateProducts></CreateProducts></PrivateRoute> 
       },
       {
         path: '/productsDetails/:id',
         loader: ({params}) => fetch(`http://localhost:3000/products/${params.id}`),
-        Component: ProductDetails
+        element: <PrivateRoute><ProductDetails></ProductDetails></PrivateRoute> 
       }
     ]
   },

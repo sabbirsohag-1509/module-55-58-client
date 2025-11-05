@@ -9,10 +9,14 @@ const MyBids = () => {
   useEffect(() => {
     // Fetch bids for the logged-in user
     if (user?.email) {
-      fetch(`http://localhost:3000/bids?email=${user?.email}`)
+      fetch(`http://localhost:3000/bids?email=${user?.email}`, {
+        headers: {
+          authorization: `Bearer ${user.accessToken}`, 
+        }
+      })
         .then((res) => res.json())
         .then((data) => {
-          console.log("User Bids:", data);
+          // console.log("User Bids:", data);
           setBids(data);
         });
     }
@@ -51,7 +55,6 @@ const MyBids = () => {
   };
 
   return (
-    console.log("Bids State:", bids),
     (
       <div>
         <h2 className="text-3xl font-bold text-center pt-5">

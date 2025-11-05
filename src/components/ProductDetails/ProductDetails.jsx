@@ -2,6 +2,7 @@ import React, { use, useEffect, useRef, useState } from "react";
 import { useLoaderData, Link } from "react-router";
 import { AuthContext } from "../../context/AuthContext";
 import Swal from "sweetalert2";
+import axios from "axios";
 
 const ProductDetails = () => {
   const product = useLoaderData();
@@ -81,13 +82,24 @@ const ProductDetails = () => {
   };
 
   useEffect(() => {
-    fetch(`http://localhost:3000/products/bids/${_id}`)
-      .then((res) => res.json())
-      .then((data) => {
-        console.log(data);
-        setBids(data);
-      });
-  }, [_id]);
+    axios.get(`http://localhost:3000/products/bids/${_id}`)
+      .then(data => {
+        console.log('inner axios', data)
+        setBids(data.data)
+    })
+  }, [_id, user]);
+  // useEffect(() => {
+  //   fetch(`http://localhost:3000/products/bids/${_id}`, {
+  //     headers: {
+  //       authorization: `Bearer ${user.accessToken}`,
+  //     }
+  //   })
+  //     .then((res) => res.json())
+  //     .then((data) => {
+  //       // console.log(data);
+  //       setBids(data);
+  //     });
+  // }, [_id, user]);
 
   return (
     <div className="min-h-screen bg-[#F9FAFB] px-4 py-8 md:px-10">
@@ -300,7 +312,7 @@ const ProductDetails = () => {
                 {/* Table Body */}
                 <tbody>
                   {bids.map((bid, index) => (
-                    <tr key={bid.id} className="border-t hover:bg-gray-50">
+                    <tr key={bid._id} className="border-t hover:bg-gray-50">
                       <td className="py-3 px-4">{index + 1}</td>
 
                       {/* Product Column */}

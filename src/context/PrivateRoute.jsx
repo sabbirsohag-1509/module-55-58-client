@@ -1,13 +1,16 @@
 import React, { use } from 'react';
 import { AuthContext } from './AuthContext';
-import { Navigate } from 'react-router';
+import { Navigate, useLocation } from 'react-router';
+import Loader from '../components/Loader/Loader';
 
 const PrivateRoute = ({ children }) => {
     const { user, loading } = use(AuthContext);
+    const location = useLocation();
 
+    console.log("Private route ", loading)
 
     if (loading) {
-    return <p className="text-center mt-10">Loading...</p>;
+    return <p className="text-center mt-10"><Loader></Loader></p>;
     }
     
     if (user) {
